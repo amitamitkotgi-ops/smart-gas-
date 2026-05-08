@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Gas Monitoring Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <h1>Smart Gas Leakage & Environment Monitoring</h1>
+      <div id="deviceStatus" class="badge offline">WAITING</div>
+    </header>
+
+    <section class="status-card">
+      <p>System Status</p>
+      <h2 id="systemStatus">WAITING FOR ESP32</h2>
+      <span id="lastUpdate">Last update: --</span>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <p>Temperature</p>
+        <h3><span id="temperature">--</span> °C</h3>
+        <small id="temperatureStatus">Waiting</small>
+      </div>
+
+      <div class="card">
+        <p>Humidity</p>
+        <h3><span id="humidity">--</span> %</h3>
+        <small id="humidityStatus">Waiting</small>
+      </div>
+
+      <div class="card">
+        <p>Gas Level</p>
+        <h3><span id="gasLevel">--</span> PPM</h3>
+        <small id="gasStatus">Waiting</small>
+      </div>
+    </section>
+
+    <section id="alertBox" class="alert hidden">
+      <strong id="alertTitle">Alert</strong>
+      <span id="alertMessage">--</span>
+    </section>
+
+    <section class="history">
+      <h2>Alert History</h2>
+      <div id="alertHistory">No alerts yet.</div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
